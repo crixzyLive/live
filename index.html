@@ -2,367 +2,148 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Live Stream Premium</title>
-<!-- Google Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Live Stream</title>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SMZXC121E6"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+
   gtag('config', 'G-SMZXC121E6');
 </script>
 <style>
-  :root {
-    --bg-dark: #050505;
-    --glass-bg: rgba(255, 255, 255, 0.05);
-    --glass-border: rgba(255, 255, 255, 0.1);
-    --primary-glow: rgba(42, 171, 238, 0.4);
-    --movie-glow: rgba(255, 65, 108, 0.4);
-    --tg-blue: #2AABEE;
-    --movie-red: #ff416c;
-    --movie-gradient: linear-gradient(135deg, #ff4b2b, #ff416c);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-  body, html {
-    background-color: var(--bg-dark); color: #fff; width: 100vw; min-height: 100vh;
-    overflow-x: hidden; overflow-y: auto; display: flex; flex-direction: column;
-  }
+html,body{
+margin:0;
+padding:0;
+background:#000;
+overflow:hidden;
+width:100%;
+height:100%;
+}
 
-  /* Ambient Background Glows */
-  .ambient-light-1 {
-    position: fixed; width: 60vw; height: 60vh;
-    background: radial-gradient(circle, var(--primary-glow) 0%, transparent 60%);
-    top: 30%; left: 20%; transform: translate(-50%, -50%); z-index: 0; opacity: 0.5;
-    pointer-events: none; animation: pulseGlow 5s infinite alternate;
-  }
-  .ambient-light-2 {
-    position: fixed; width: 50vw; height: 50vh;
-    background: radial-gradient(circle, var(--movie-glow) 0%, transparent 60%);
-    bottom: 0; right: 0; z-index: 0; opacity: 0.3; pointer-events: none;
-    animation: pulseGlow 6s infinite alternate-reverse;
-  }
-  @keyframes pulseGlow { 0% { transform: scale(1); opacity: 0.3; } 100% { transform: scale(1.1); opacity: 0.6; } }
+#main-iframe{
+width:100%;
+height:100%;
+border:none;
+display:block;
+position:absolute;
+top:0;
+left:0;
+}
 
-  .app-container {
-    position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column;
-    padding: 20px; gap: 25px; align-items: center; width: 100%; max-width: 1200px; margin: 0 auto;
-  }
+.telegram-btn{
+position:absolute;
+top:15px;
+left:15px;
+z-index:9999;
+display:flex;
+align-items:center;
+gap:12px;
+background:linear-gradient(135deg,#1e88e5,#1565c0);
+padding:10px 16px;
+border-radius:14px;
+text-decoration:none;
+color:#fff;
+font-size:16px;
+font-weight:600;
+font-family:Arial,sans-serif;
+box-shadow:0 6px 18px rgba(0,0,0,0.5);
+}
 
-  /* 1. Video Player */
-  .player-wrapper {
-    width: 100%; position: relative; border-radius: 16px; overflow: hidden; background: #000;
-    border: 1px solid var(--glass-border);
-    box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(42, 171, 238, 0.15);
-    aspect-ratio: 16 / 9; max-height: 75vh;
-  }
-  #main-iframe { width: 100%; height: 100%; border: none; display: block; position: absolute; top: 0; left: 0; z-index: 2; }
+.telegram-icon{
+width:34px;
+height:34px;
+background:rgba(255,255,255,0.15);
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+border:2px solid #fff;
+}
 
-  /* 2. Telegram Support Bar */
-  .glass-bar {
-    width: 100%; display: inline-flex; align-items: center; justify-content: space-between;
-    background: var(--glass-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--glass-border); padding: 12px 24px; border-radius: 50px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  }
-  .support-text { font-weight: 600; font-size: 15px; color: #cbd5e1; }
-  .telegram-btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-    background: linear-gradient(135deg, #2AABEE, #1c88c3); padding: 12px 28px; border-radius: 50px;
-    text-decoration: none; color: #fff; font-size: 16px; font-weight: 600; transition: all 0.3s ease;
-    box-shadow: 0 4px 15px var(--primary-glow);
-  }
-  .telegram-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px var(--primary-glow); }
+.telegram-icon svg{
+width:18px;
+height:18px;
+fill:#fff;
+}
 
-  /* 3. Movie Search */
-  .movie-search-wrapper {
-    width: 100%; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border: 1px solid transparent; padding: 15px 24px; border-radius: 20px;
-    background:
-      linear-gradient(160deg, rgba(30, 20, 28, 0.92), rgba(14, 16, 24, 0.92)) padding-box,
-      linear-gradient(135deg, rgba(255, 75, 43, 0.75), rgba(255, 65, 108, 0.15) 45%, rgba(42, 171, 238, 0.6)) border-box;
-    display: flex; flex-direction: column; gap: 15px;
-    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 30px rgba(255, 65, 108, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  }
-  .movie-search-header { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: #f8fafc; }
-  .movie-search-header span { font-size: 20px; filter: drop-shadow(0 0 8px rgba(255, 65, 108, 0.7)); }
-  .search-input-group { display: flex; gap: 10px; width: 100%; }
-  .search-input {
-    flex: 1; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 50px;
-    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
-    padding: 14px 20px; color: #fff; font-size: 16px; outline: none; transition: all 0.3s ease;
-  }
-  .search-input:focus { border-color: var(--movie-red); background: rgba(255, 65, 108, 0.06); box-shadow: 0 0 0 3px rgba(255, 65, 108, 0.15), 0 0 20px var(--movie-glow); }
-  .search-input::placeholder { color: #64748b; }
-  .search-btn {
-    background: var(--movie-gradient); border: none; border-radius: 50px; padding: 0 24px; color: #fff;
-    font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
-    display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px var(--movie-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  }
-  .search-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px var(--movie-glow); }
-
-  /* --- Live search results --- */
-  .results { display: none; flex-direction: column; gap: 10px; max-height: 440px; overflow-y: auto; padding-right: 2px; -webkit-overflow-scrolling: touch; }
-  .results.show { display: flex; }
-  .results::-webkit-scrollbar { width: 6px; }
-  .results::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 6px; }
-  .result-card {
-    display: flex; gap: 12px; align-items: stretch;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
-    border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 10px;
-    transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
-    animation: cardIn 0.35s ease both;
-  }
-  .result-card:nth-child(2) { animation-delay: 0.05s; }
-  .result-card:nth-child(3) { animation-delay: 0.1s; }
-  .result-card:nth-child(4) { animation-delay: 0.15s; }
-  .result-card:nth-child(n+5) { animation-delay: 0.2s; }
-  .result-card:hover {
-    border-color: rgba(255, 65, 108, 0.55);
-    background: linear-gradient(135deg, rgba(255, 65, 108, 0.12), rgba(42, 171, 238, 0.05));
-    box-shadow: 0 6px 20px rgba(255, 65, 108, 0.15);
-  }
-  @keyframes cardIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-  .poster { width: 58px; height: 86px; border-radius: 8px; object-fit: cover; background: #14141a; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); flex-shrink: 0; }
-  .poster.ph { display: flex; align-items: center; justify-content: center; font-size: 22px; }
-  .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; justify-content: center; }
-  .r-title { font-weight: 600; font-size: 15px; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .r-meta { font-size: 12px; color: #94a3b8; line-height: 1.4; }
-  .r-meta .star { color: #fbbf24; font-weight: 600; background: rgba(251, 191, 36, 0.12); padding: 1px 7px; border-radius: 20px; }
-  .r-plot { font-size: 12px; color: #a0aec0; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .watch-btn {
-    align-self: center; flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px;
-    background: var(--movie-gradient); color: #fff; text-decoration: none; font-size: 14px; font-weight: 600;
-    padding: 10px 18px; border-radius: 50px; box-shadow: 0 4px 15px var(--movie-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3); transition: all 0.3s ease;
-  }
-  .watch-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px var(--movie-glow); }
-  .results-msg { font-size: 13px; color: #94a3b8; text-align: center; padding: 10px; line-height: 1.6; }
-  .results-msg a { color: var(--movie-red); font-weight: 600; text-decoration: none; }
-
-  /* WhatsApp join button */
-  .wa-btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; text-decoration: none;
-    font-size: 14px; font-weight: 600; padding: 10px 22px; border-radius: 50px;
-    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35); transition: all 0.3s ease;
-  }
-  .wa-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45); }
-
-  /* Periodic Toast */
-  .promo-toast {
-    position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: rgba(25, 25, 30, 0.95);
-    backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(255, 65, 108, 0.4);
-    border-radius: 16px; padding: 16px 24px; display: flex; align-items: center; gap: 15px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.8), 0 0 20px var(--movie-glow); z-index: 99999; opacity: 0; visibility: hidden;
-    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); width: 90%; max-width: 450px; overflow: hidden;
-  }
-  .promo-toast.show { top: 20px; opacity: 1; visibility: visible; }
-  .promo-icon { font-size: 28px; background: var(--movie-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .promo-text { flex: 1; font-size: 14px; font-weight: 500; color: #fff; line-height: 1.4; }
-  .progress-bar { position: absolute; bottom: 0; left: 0; height: 4px; background: var(--movie-gradient); width: 100%; transform-origin: left; }
-  .promo-toast.show .progress-bar { animation: shrinkProgress 5s linear forwards; }
-  @keyframes shrinkProgress { 0% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
-
-  /* Welcome Modal */
-  .modal-overlay {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 9999;
-    display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.4s ease;
-  }
-  .modal-overlay.active { opacity: 1; visibility: visible; }
-  .modal-content {
-    background: rgba(25, 30, 40, 0.9); border: 1px solid var(--glass-border); padding: 40px 30px; border-radius: 24px;
-    text-align: center; max-width: 400px; width: 90%; transform: translateY(20px) scale(0.95);
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  }
-  .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
-  .modal-content h2 { font-size: 22px; margin-bottom: 10px; font-weight: 800; }
-  .modal-content p { color: #a0aec0; font-size: 14px; margin-bottom: 25px; line-height: 1.5; }
-  .modal-actions { display: flex; flex-direction: column; gap: 12px; }
-  .btn-join { background: var(--tg-blue); color: white; text-decoration: none; padding: 14px; border-radius: 12px; font-weight: 600; }
-  .btn-skip { background: transparent; color: #a0aec0; border: none; padding: 12px; border-radius: 12px; font-weight: 600; cursor: pointer; }
-
-  /* Utilities */
-  .loader-container { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 15px; z-index: 1; }
-  .spinner { width: 40px; height: 40px; border: 4px solid rgba(255,255,255,0.1); border-top-color: var(--tg-blue); border-radius: 50%; animation: spin 1s linear infinite; }
-  @keyframes spin { 100% { transform: rotate(360deg); } }
-
-  /* Mobile */
-  @media (max-width: 600px) {
-    .app-container { padding: 15px 10px; gap: 15px; }
-    .glass-bar { padding: 10px 15px; }
-    .support-text { display: none; }
-    .telegram-btn { width: 100%; padding: 14px 20px; }
-    .movie-search-wrapper { padding: 15px; }
-    .search-input-group { flex-direction: column; }
-    .search-btn { padding: 14px; justify-content: center; }
-    .poster { width: 48px; height: 72px; }
-    .watch-btn { padding: 9px 14px; font-size: 13px; }
-  }
+.error-msg{
+color:white;
+text-align:center;
+font-family:sans-serif;
+margin-top:20px;
+position:absolute;
+width:100%;
+top:50%;
+transform:translateY(-50%);
+}
 </style>
 </head>
+
 <body>
 
-<div class="ambient-light-1"></div>
-<div class="ambient-light-2"></div>
+<a href="https://t.me/+w_oKk-2R2OgyNDNl" target="_blank" class="telegram-btn">
 
-<!-- Periodic Toast -->
-<div class="promo-toast" id="periodic-toast">
-  <div class="promo-icon">🍿</div>
-  <div class="promo-text" id="toast-message">Bored from watching sport? Search for a movie below!</div>
-  <div class="progress-bar"></div>
+<div class="telegram-icon">
+<svg viewBox="0 0 24 24">
+<path d="M9.993 15.674l-.398 5.604c.57 0 .817-.245 1.113-.54l2.67-2.557 5.53 4.047c1.014.558 1.734.264 1.987-.939l3.6-16.86.001-.001c.3-1.4-.506-1.95-1.496-1.58L1.27 9.64c-1.37.53-1.35 1.29-.233 1.64l5.68 1.77L19.29 5.73c.59-.39 1.13-.175.69.215"/>
+</svg>
 </div>
 
-<div class="app-container">
+<span>Join @allrounder</span>
 
-  <!-- 1. Video Player Box -->
-  <div class="player-wrapper">
-    <div class="loader-container" id="loading-state">
-      <div class="spinner"></div>
-      <div style="font-size:12px;color:#a0aec0;font-weight:600;letter-spacing:1px;" id="status-message">Connecting...</div>
-    </div>
-    <iframe id="main-iframe"
-            allowfullscreen
-            allow="encrypted-media; fullscreen; autoplay"
-            sandbox="allow-scripts allow-same-origin allow-presentation"
-            style="opacity: 0; transition: opacity 0.5s ease;">
-    </iframe>
-  </div>
+</a>
 
-  <!-- 2. Telegram Support Bar -->
-  <div class="glass-bar">
-    <span class="support-text">Support Us:</span>
-    <a href="https://t.me/+w_oKk-2R2OgyNDNl" target="_blank" class="telegram-btn">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" style="margin-right: -4px;">
-        <path d="M9.993 15.674l-.398 5.604c.57 0 .817-.245 1.113-.54l2.67-2.557 5.53 4.047c1.014.558 1.734.264 1.987-.939l3.6-16.86.001-.001c.3-1.4-.506-1.95-1.496-1.58L1.27 9.64c-1.37.53-1.35 1.29-.233 1.64l5.68 1.77L19.29 5.73c.59-.39 1.13-.175.69.215"/>
-      </svg>
-      <span>Join @crixzy</span>
-    </a>
-  </div>
-
-  <!-- 3. Movie Search Bar + live results -->
-  <div class="movie-search-wrapper">
-    <div class="movie-search-header">
-      <span>🎬</span> Ready for a Movie instead?
-    </div>
-    <div class="search-input-group">
-      <input type="text" id="movie-input" class="search-input" placeholder="Enter movie name (e.g. Avatar 2007)" autocomplete="off">
-      <button class="search-btn" id="movie-search-btn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        Search
-      </button>
-    </div>
-    <div class="results" id="movie-results"></div>
-  </div>
-
-  <!-- 4. WhatsApp Channel -->
-  <a href="https://whatsapp.com/channel/0029VagCsbSDeON4rdO7UN0j" target="_blank" rel="noopener" class="wa-btn">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff">
-      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 2C6.5 2 2 6.5 2 12.04c0 1.77.46 3.49 1.34 5L2 22l5.1-1.33a10 10 0 0 0 4.94 1.26C17.58 21.93 22 17.43 22 11.9 22 6.46 17.54 2 12.04 2zm0 18.2a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.03.79.81-2.95-.2-.31a8.2 8.2 0 1 1 6.91 3.8z"/>
-    </svg>
-    Join WhatsApp
-  </a>
-
-</div>
-
-<!-- Initial Welcome Modal -->
-<div class="modal-overlay" id="tg-modal">
-  <div class="modal-content">
-    <h2 style="color:#fff;">Welcome!</h2>
-    <p>Get instant updates, backup links, and chat with the community. Don't miss out!</p>
-    <div class="modal-actions">
-      <a href="https://t.me/+w_oKk-2R2OgyNDNl" target="_blank" class="btn-join" id="btn-join-now">Join Telegram Channel</a>
-      <button class="btn-skip" id="btn-skip">Maybe Later</button>
-    </div>
-  </div>
-</div>
-
+<iframe id="main-iframe" allowfullscreen allow="encrypted-media; fullscreen; autoplay"></iframe>
 <script>
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded',()=>{
 
-  // --- INITIAL MODAL LOGIC ---
-  const modal = document.getElementById('tg-modal');
-  setTimeout(() => { modal.classList.add('active'); }, 500);
-  const closeModal = () => modal.classList.remove('active');
-  document.getElementById('btn-skip').addEventListener('click', closeModal);
-  document.getElementById('btn-join-now').addEventListener('click', closeModal);
+const join = confirm("Join Our Telegram Channel");
 
-  // --- LIVE MOVIE SEARCH (OMDb) ---
-  const OMDB_KEY = '950a96f0';
-  const OMDB_URL = 'https://www.omdbapi.com/';
-  const BOT_URL  = 'https://t.me/crixzymovie2bot';
-  const MAX_RESULTS = 6;
-  const DEBOUNCE_MS = 400;
+if(join){
+location.href = "https://t.me/+w_oKk-2R2OgyNDNl";
+}
 
-  const input = document.getElementById('movie-input');
-  const searchBtn = document.getElementById('movie-search-btn');
-  const box = document.getElementById('movie-results');
-  const detailCache = {};
-  let timer = null, ctrl = null;
+const urlParams=new URLSearchParams(window.location.search);
+const id=urlParams.get('id');
+const iframe=document.getElementById('main-iframe');
 
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const has = v => v && v !== 'N/A';
+if(id){
+fetch('https://allrounder2-0.pages.dev/id.json')
+.then(res=>res.json())
+.then(data=>{
+const targetData=data.iframes.find(item=>item.id===id);
+if(targetData && targetData.iframeSrc){
+iframe.src=targetData.iframeSrc;
 
-  // First 2 words of the title (3 if it starts with "The / A / An"), joined by "_".
-  // Telegram start params only allow A-Z a-z 0-9 _ - so everything else is stripped.
-  function shortName(title) {
-    const words = String(title).replace(/[^A-Za-z0-9\s-]/g, ' ').split(/\s+/).filter(Boolean);
-    const n = (words.length > 2 && ['the', 'a', 'an'].includes(words[0].toLowerCase())) ? 3 : 2;
-    return words.slice(0, n).join('_').slice(0, 60);
-  }
-  const watchLink = title => {
-    const name = shortName(title);
-    return name ? `${BOT_URL}?start=nm_${name}` : BOT_URL;
-  };
+if(targetData.hit){
+fetch(targetData.hit).catch(()=>{});
+}
 
-  // Old behaviour: full typed text, spaces -> underscores
-  const oldLink = text => `${BOT_URL}?start=nm_${encodeURIComponent(text.trim().replace(/\s+/g, '_'))}`;
+}else{
+showError("Stream not found");
+}
+})
+.catch(()=>{
+showError("Error loading data");
+});
+}else{
+showError("No ID provided");
+}
 
-  function showBox(html) { box.innerHTML = html; box.classList.add('show'); }
-  function hideBox() { box.classList.remove('show'); box.innerHTML = ''; }
+function showError(msg){
+const h2=document.createElement('h2');
+h2.className='error-msg';
+h2.innerText=msg;
+document.body.appendChild(h2);
+iframe.style.display='none';
+const badge=document.querySelector('.telegram-btn');
+if(badge) badge.style.display='none';
+}
 
-  function cardHTML(m) {
-    const poster = has(m.Poster)
-      ? `<img class="poster" src="${esc(m.Poster)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
-      : `<div class="poster ph">🎬</div>`;
-    return `<div class="result-card" data-id="${esc(m.imdbID)}">
-      ${poster}
-      <div class="info">
-        <div class="r-title" title="${esc(m.Title)}">${esc(m.Title)}</div>
-        <div class="r-meta" data-meta>${esc(m.Year)} • ${esc(m.Type)}</div>
-        <div class="r-plot" data-plot></div>
-      </div>
-      <a class="watch-btn" href="${watchLink(m.Title)}" target="_blank" rel="noopener">▶ Watch</a>
-    </div>`;
-  }
-
-  function fillDetails(id, d) {
-    const card = box.querySelector(`.result-card[data-id="${id}"]`);
-    if (!card) return; // results were replaced by a newer search
-    const bits = [];
-    if (has(d.Year)) bits.push(esc(d.Year));
-    if (has(d.Runtime)) bits.push(esc(d.Runtime));
-    if (has(d.Genre)) bits.push(esc(d.Genre));
-    if (has(d.Language)) bits.push(esc(d.Language.split(',')[0]));
-    let meta = bits.join(' • ');
-    if (has(d.imdbRating)) meta = `<span class="star">⭐ ${esc(d.imdbRating)}</span> • ` + meta;
-    card.querySelector('[data-meta]').innerHTML = meta;
-    if (has(d.Plot)) card.querySelector('[data-plot]').textContent = d.Plot;
-  }
-
-  async function getDetail(id, signal) {
-    if (detailCache[id]) return detailCache[id];
-    const r = await fetch(`${OMDB_URL}?apikey=${OMDB_KEY}&i=${encodeURIComponent(id)}&plot=short`, { signal });
-    const d = await r.json();
-    if (d.Response !== 'True') return null;
-    detailCache[id] = d;
-    return d;
-  }
-
-  async function runSearch(raw) {
-    if (ctrl)
+});
+</script>
+</body>
+</html>
